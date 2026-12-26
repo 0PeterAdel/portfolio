@@ -1,5 +1,8 @@
+import './card.css'
 import './site.css'
-import { base, home, github, linkedin, mirror } from '@/utils/profile'
+import Footer from './components/footer'
+import ScrollToTop from './components/helper/scroll-to-top'
+import { base, home, mirror } from '@/utils/profile'
 import Header from './components/Header'
 
 const title = 'Peter Adel — AI Engineer & Python Developer'
@@ -9,7 +12,7 @@ export const metadata = {
   title,
   description,
   metadataBase: new URL(home),
-  icons: { icon: base + '/mark.svg' },
+  icons: { icon: base + '/favicon.ico' },
   openGraph: {
     title,
     description,
@@ -27,17 +30,15 @@ export default function Layout({ children }) {
   return (
     <html lang="en">
       <body>
-        <a className="skip" href="#main">
+        <a className="sr-only focus:not-sr-only text-white" href="#main">
           Skip to content
         </a>
-        <Header />
-        <main id="main">{children}</main>
-        <footer className="wrap">
-          <span>© {new Date().getFullYear()} Peter Adel</span>
-          <a href={github}>GitHub</a>
-          <a href={linkedin}>LinkedIn</a>
-          <a href="#top">Back to top ↑</a>
-        </footer>
+        <div className="min-h-screen relative mx-auto px-6 sm:px-12 lg:max-w-[70rem] xl:max-w-[76rem] 2xl:max-w-[92rem] text-white">
+          <Header />
+          <main id="main">{children}</main>
+          <ScrollToTop />
+        </div>
+        <Footer />
       </body>
     </html>
   )

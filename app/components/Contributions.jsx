@@ -1,147 +1,160 @@
-import { FiArrowUpRight, FiChevronDown, FiGitMerge } from 'react-icons/fi'
-import { FaGithub } from 'react-icons/fa6'
 import { query } from '@/utils/contributions.mjs'
 
 const projects = {
   'mozilla-ai/any-llm': [
     'Mozilla AI',
     'Enabled structured response streaming for supported Groq models.',
-    'moz',
-    'm',
   ],
   'huggingface/huggingface_hub': [
     'Hugging Face',
     'Fixed the Hub guide’s example for fetching discussion details.',
-    'hug',
-    '🤗',
   ],
   'github/advisory-database': [
     'GitHub Advisory Database',
     'Added a missing Python package and its affected versions.',
-    'git',
-    <FaGithub key="git" />,
   ],
   'CrossGL/crosstl': [
     'CrossTL',
     'Fixed shader parsing and code generation and expanded test coverage.',
-    'cross',
-    'C',
   ],
   'alltheplaces/alltheplaces': [
     'All The Places',
     'Corrected location categories, duplicate records and timeouts.',
-    'places',
-    'A',
   ],
   'PXDiv/Div-Acer-Manager-Max': [
     'Div Acer Manager Max',
     'Added laptop lighting controls and fixed keyboard color reporting.',
-    'px',
-    'D',
   ],
   'PXDiv/Div-Linuwu-Sense': [
     'Div Linuwu Sense',
     'Added Linux driver support for Predator logo and light bar controls.',
-    'px',
-    'D',
   ],
 }
-function Group({ repo, items }) {
-  const [name, desc, theme, symbol] = projects[repo] || [
-    repo,
-    items[0].title,
-    'git',
-    <FaGithub key="github" />,
-  ]
-  return (
-    <details className="repo">
-      <summary>
-        <span aria-hidden="true" className={'avatar ' + theme}>
-          {symbol}
-        </span>
-        <span className="repo-text">
-          <strong>{name}</strong>
-          <span>{desc}</span>
-        </span>
-        <span className="merged">
-          <FiGitMerge />
-          {items.length} merged
-        </span>
-        <FiChevronDown className="chev" />
-      </summary>
-      <ul>
-        {items
-          .sort((a, b) => b.mergedAt.localeCompare(a.mergedAt))
-          .map((pr) => (
-            <li key={pr.number}>
-              <a
-                href={'https://github.com/' + repo + '/pull/' + pr.number}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <b>#{pr.number}</b>
-                <span>{pr.title}</span>
-                <time dateTime={pr.mergedAt}>{pr.mergedAt.slice(0, 10)}</time>
-                <FiArrowUpRight />
-              </a>
-            </li>
-          ))}
-      </ul>
-    </details>
-  )
-}
-function Groups({ repos, items }) {
-  return repos.map((repo) => (
-    <Group
-      key={repo}
-      repo={repo}
-      items={items.filter((i) => i.repo === repo)}
-    />
-  ))
-}
-export default function Contributions({ items }) {
+
+const ALL_MERGED_URL =
+  'https://github.com/search?type=pullrequests&q=' + encodeURIComponent(query)
+const ALL_OPEN_URL =
+  'https://github.com/search?type=pullrequests&q=' +
+  encodeURIComponent(query.replace('is:merged', 'is:open'))
+export default function Contributions({ items: contributions }) {
   const names = Object.keys(projects)
   const repos = [
     ...new Set([
-      ...names.filter((n) => items.some((i) => i.repo === n)),
-      ...items.map((i) => i.repo),
+      ...names.filter((n) => contributions.some((i) => i.repo === n)),
+      ...contributions.map((i) => i.repo),
     ]),
   ]
+  const groups = repos.map((repo) => ({
+    repo,
+    label: projects[repo]?.[0] || repo.split('/')[1],
+    description: projects[repo]?.[1],
+    prs: contributions
+      .filter((i) => i.repo === repo)
+      .sort((a, b) => b.mergedAt.localeCompare(a.mergedAt))
+      .map((pr) => ({
+        ...pr,
+        url: 'https://github.com/' + repo + '/pull/' + pr.number,
+      })),
+  }))
   return (
-    <section id="open-source" className="section open">
-      <div className="wrap">
-        <div className="section-title">
-          <h2>
-            Open source contributions<span>.</span>
-          </h2>
-          <a
-            className="link"
-            href={
-              'https://github.com/search?type=pullrequests&q=' +
-              encodeURIComponent(query)
-            }
+    <section
+      id="open-source"
+      aria-labelledby="open-source-title"
+      className="relative my-12 lg:my-24 scroll-mt-24"
+    >
+      <div className="flex items-center justify-start relative mb-8">
+        <h2
+          id="open-source-title"
+          className="bg-[#1a1443] z-10 text-white px-5 py-3 text-xl rounded-md"
+        >
+          OPEN SOURCE CONTRIBUTIONS
+        </h2>
+        <span className="h-[2px] flex-1 bg-[#1a1443]" aria-hidden="true" />
+      </div>
+
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between mb-7">
+        <div>
+          <p className="text-[#16f2b3] text-lg font-semibold">
+            {contributions.length} merged pull requests across {groups.length}{' '}
+            external projects
+          </p>
+          <p className="text-gray-400 text-sm mt-1">
+            Accepted upstream contributions, verified against GitHub. Personal
+            and team repositories are excluded.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
+        {groups.map(({ repo, label, description, prs }) => (
+          <article
+            key={repo}
+            className="repo rounded-xl border border-[#25213b] bg-gradient-to-br from-[#101630] to-[#0a0d27] p-5 sm:p-6"
           >
-            GitHub <FiArrowUpRight />
-          </a>
-        </div>
-        <p className="intro">
-          <b>{items.length} pull requests</b> merged across{' '}
-          <b>{repos.length} repositories</b>. Select a project to see the
-          changes.
-        </p>
-        <div className="repos">
-          <Groups repos={repos.slice(0, 4)} items={items} />
-          {repos.length > 4 && (
-            <details className="extra">
-              <summary>
-                <span>Show {repos.length - 4} more repositories</span>
-                <span>Show fewer repositories</span>
-                <FiChevronDown className="chev" />
+            <div className="flex flex-wrap items-start justify-between gap-2 mb-4">
+              <div>
+                <a
+                  href={'https://github.com/' + repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#16f2b3] font-semibold hover:underline"
+                >
+                  {label}
+                </a>
+                <p className="text-xs text-gray-400 mt-1 break-all">{repo}</p>
+              </div>
+              <span className="rounded-full border border-emerald-700/50 bg-emerald-950/30 px-3 py-1 text-xs text-emerald-300">
+                {prs.length} merged {prs.length === 1 ? 'PR' : 'PRs'}
+              </span>
+            </div>
+            {description && (
+              <p className="text-sm text-gray-300 mb-4">{description}</p>
+            )}
+            <details open={prs.length === 1}>
+              <summary className="cursor-pointer mb-3 text-sm text-violet-300 hover:text-white">
+                {prs.length === 1
+                  ? 'Pull request'
+                  : 'View all ' + prs.length + ' pull requests'}
               </summary>
-              <Groups repos={repos.slice(4)} items={items} />
+              <ul className="space-y-2">
+                {prs.map((pr) => (
+                  <li key={pr.url}>
+                    <a
+                      href={pr.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex gap-3 rounded-lg border border-[#25213b] px-3 py-2.5 text-sm text-gray-200 hover:border-violet-500 hover:bg-[#181535] transition-colors"
+                    >
+                      <span className="text-pink-400 whitespace-nowrap font-medium">
+                        #{pr.number}
+                      </span>
+                      <span className="min-w-0 break-words">{pr.title}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </details>
-          )}
-        </div>
+          </article>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap gap-4 mt-6 text-sm">
+        <a
+          href={ALL_MERGED_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-[#16f2b3] hover:underline"
+        >
+          View all merged PRs on GitHub
+        </a>
+        <a
+          href={ALL_OPEN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-violet-300 hover:underline"
+        >
+          View work currently in review
+        </a>
       </div>
     </section>
   )

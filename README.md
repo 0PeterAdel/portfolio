@@ -17,8 +17,8 @@ Run `npm run build:pages` to produce the static site under `.pages-build/out`. P
 ## Content
 
 - Profile links and the CV live in `utils/profile.js`.
-- Edit featured projects in `app/components/Projects.jsx` and repository summaries in `app/components/Contributions.jsx`.
+- Edit featured projects in `utils/data/projects-data.js` and repository summaries in `app/components/Contributions.jsx`.
 - Netlify revalidates public merged pull requests hourly. GitHub Pages captures them at build time. Both builds use `utils/merged.json` when the GitHub search is incomplete or unavailable.
-- Credentials are drawn from `utils/certificateData.js`. Screenshots come from the linked projects. The original portrait is in `public/profile.png`.
+- Credentials are drawn from `utils/certificateData.js`. The original portrait is in `public/profile.png`.
 
-The original repository used [Developer Portfolio](https://github.com/said7388/developer-portfolio). This redesign uses Next.js, DM Sans and React Icons.
+The original repository used [Developer Portfolio](https://github.com/said7388/developer-portfolio). The site uses Next.js, Inter and React Icons.

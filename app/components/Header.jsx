@@ -1,51 +1,66 @@
 'use client'
 import { useState } from 'react'
-import { FiArrowUpRight, FiMenu, FiX } from 'react-icons/fi'
+import { FiMenu, FiX } from 'react-icons/fi'
 import { base } from '@/utils/profile'
+
+const links = [
+  'About',
+  'Experience',
+  'Skills',
+  'Education',
+  'Certificates',
+  'Projects',
+  'Open source',
+]
 export default function Header() {
   const [open, set] = useState(false)
-  const root = base + '/'
   return (
-    <header
-      id="top"
+    <nav
+      aria-label="Main"
       onKeyDown={(e) => {
         if (e.key === 'Escape') set(false)
       }}
+      className="bg-transparent"
     >
-      <div className="wrap nav">
-        <a href={root} className="brand" aria-label="Peter Adel home">
-          <img width="32" height="32" alt="" src={base + '/mark.svg'} />
-          Peter Adel
-        </a>
-        <nav id="nav" aria-label="Main" className={open ? 'expanded' : ''}>
-          {[
-            ['projects', 'Work'],
-            ['open-source', 'Open source'],
-            ['about', 'About'],
-          ].map(([id, t]) => (
-            <a onClick={() => set(false)} href={root + '#' + id} key={id}>
-              {t}
-            </a>
-          ))}
-        </nav>
-        <a
-          onClick={() => set(false)}
-          className="pill ink"
-          href={root + '#contact'}
-        >
-          Let’s talk <FiArrowUpRight />
+      <div className="flex items-center justify-between py-5 flex-wrap">
+        <a className="text-[#16f2b3] text-3xl font-bold" href={base + '/'}>
+          PETER ADEL
         </a>
         <button
-          type="button"
-          aria-controls="nav"
-          aria-expanded={open}
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="menu"
+          aria-expanded={open}
+          aria-controls="navbar-default"
+          className="lg:hidden text-2xl p-2"
           onClick={() => set(!open)}
         >
           {open ? <FiX /> : <FiMenu />}
         </button>
+        <ul
+          className={
+            (open ? 'flex' : 'hidden') +
+            ' mt-4 w-full flex-col items-start lg:mt-0 lg:flex lg:w-auto lg:flex-row lg:space-x-1'
+          }
+          id="navbar-default"
+        >
+          {links.map((link) => (
+            <li key={link}>
+              <a
+                onClick={() => set(false)}
+                className="block py-2 lg:px-2 xl:px-4 text-sm text-white transition-colors duration-300 hover:text-pink-400 uppercase"
+                href={
+                  base +
+                  '/' +
+                  (link === 'Certificates'
+                    ? 'certificates/'
+                    : '#' + link.toLowerCase().replace(' ', '-'))
+                }
+              >
+                {link}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
-    </header>
+    </nav>
   )
 }

@@ -16,6 +16,8 @@ for (const name of [
   'public',
   'utils',
   'next.config.js',
+  'tailwind.config.js',
+  'postcss.config.js',
   'package.json',
   'jsconfig.json',
 ]) {

@@ -1,11 +1,10 @@
 'use client'
 import { useState } from 'react'
 import { FiArrowUpRight, FiCopy, FiCheck } from 'react-icons/fi'
-import { email, linkedin, base } from '@/utils/profile'
+import { email, base } from '@/utils/profile'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
-  const [copied, copy] = useState(false)
   function mail(form) {
     return (
       'mailto:' +
@@ -26,7 +25,7 @@ export default function Contact() {
     if (base) {
       location.href = mail(payload)
       setStatus(
-        'Send the draft in your email app, or use the email address above.',
+        'Send the draft in your email app, or use the email address below.',
       )
       return
     }
@@ -47,52 +46,36 @@ export default function Contact() {
     }
   }
   return (
-    <section id="contact" className="section">
-      <div className="wrap contact">
-        <div>
-          <h2>
-            Let’s talk<span>.</span>
-          </h2>
-          <p>
-            Have a project in mind? Tell me what takes up your team’s time and
-            what you’d like to change.
-          </p>
-          <div className="direct">
-            <a href={'mailto:' + email}>{email}</a>
-            <button
-              type="button"
-              aria-label={copied ? 'Email copied' : 'Copy email address'}
-              title={copied ? 'Copied' : 'Copy email'}
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(email)
-                  copy(true)
-                  setTimeout(() => copy(false), 2200)
-                } catch {
-                  setStatus('Select the email address to copy it.')
-                }
-              }}
-            >
-              {copied ? <FiCheck /> : <FiCopy />}
-            </button>
-          </div>
-          <a className="link" href={linkedin}>
-            Connect on LinkedIn <FiArrowUpRight />
-          </a>
-        </div>
+    <div>
+      <p className="font-medium mb-5 text-[#16f2b3] text-xl uppercase">
+        Contact with me
+      </p>
+      <div className="max-w-3xl text-white rounded-lg border border-[#464c6a] p-3 lg:p-5">
+        <p className="text-sm text-[#d3d8e8]">
+          Have a project in mind? Tell me what takes up your team’s time and
+          what you’d like to change.
+        </p>
         <form
+          className="mt-6 flex flex-col gap-4"
           onSubmit={submit}
           action={'mailto:' + email}
           method="post"
           encType="text/plain"
         >
-          <label>
+          <label className="flex flex-col gap-2">
             Name
-            <input name="name" autoComplete="name" maxLength={90} required />
+            <input
+              className="field"
+              name="name"
+              autoComplete="name"
+              maxLength={90}
+              required
+            />
           </label>
-          <label>
+          <label className="flex flex-col gap-2">
             Email
             <input
+              className="field"
               type="email"
               name="email"
               autoComplete="email"
@@ -100,9 +83,15 @@ export default function Contact() {
               required
             />
           </label>
-          <label>
+          <label className="flex flex-col gap-2">
             Project details
-            <textarea rows="3" name="message" maxLength={2500} required />
+            <textarea
+              className="field"
+              rows="3"
+              name="message"
+              maxLength={2500}
+              required
+            />
           </label>
           <input
             hidden
@@ -111,12 +100,38 @@ export default function Contact() {
             name="website"
             aria-label="Leave blank"
           />
-          <button className="pill primary" disabled={status === 'Sending…'}>
+          <button
+            className="mx-auto flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 md:px-12 py-3 text-sm font-semibold uppercase tracking-wider disabled:opacity-60"
+            disabled={status === 'Sending…'}
+          >
             {base ? 'Open email draft' : 'Send message'} <FiArrowUpRight />
           </button>
-          <div role="status">{status}</div>
+          <div className="text-sm text-[#16f2b3] empty:hidden" role="status">
+            {status}
+          </div>
         </form>
       </div>
-    </section>
+    </div>
+  )
+}
+export function CopyEmail() {
+  const [copied, copy] = useState(false)
+  return (
+    <button
+      type="button"
+      aria-label={copied ? 'Email copied' : 'Copy email address'}
+      title={copied ? 'Copied' : 'Copy email'}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(email)
+          copy(true)
+          setTimeout(() => copy(false), 2200)
+        } catch {
+          copy(false)
+        }
+      }}
+    >
+      {copied ? <FiCheck /> : <FiCopy />}
+    </button>
   )
 }
