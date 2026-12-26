@@ -114,17 +114,18 @@ export default function Projects() {
       <div className="work-grid">
         {work.map((w) => (
           <article className="project" key={w.id}>
-            <a
-              className={'visual ' + w.id}
-              href={w.demo || w.url}
-              aria-label={'Open ' + w.name}
-              target="_blank"
-              rel="noreferrer"
-            >
+            <div className={'visual ' + w.id}>
               <div aria-hidden="true">
                 <Artwork id={w.id} />
               </div>
-            </a>
+              <a
+                className="project-hit"
+                href={w.demo || w.url}
+                aria-label={'Open ' + w.name}
+                target="_blank"
+                rel="noreferrer"
+              />
+            </div>
             <h3>{w.name}</h3>
             <div className="stack">{w.stack}</div>
             <p>{w.description}</p>

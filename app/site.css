@@ -1044,3 +1044,11 @@ footer span {
     transition: none !important;
   }
 }
+.project-hit {
+  position: absolute;
+  inset: 0;
+}
+.project-hit:focus-visible {
+  outline-offset: -5px;
+  border-radius: inherit;
+}

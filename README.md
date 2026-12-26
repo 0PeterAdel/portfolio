@@ -1,6 +1,6 @@
 # Peter Adel
 
-[Portfolio](https://peteradel.netlify.app/) · [Static mirror](https://0peteradel.github.io/portfolio/) · [CV](https://drive.google.com/file/d/1XwlPNHnd5hUFAxHdXshC3UvdfrXVySQv/view?usp=sharing)
+[Portfolio (recommended in Egypt)](https://0peteradel.github.io/portfolio/) · [Netlify](https://peteradel.netlify.app/) · [CV](https://drive.google.com/file/d/1XwlPNHnd5hUFAxHdXshC3UvdfrXVySQv/view?usp=sharing)
 
 AI assistants, automation and backend engineering. The portfolio includes AirPilot, FreeMCP, AI Firewall, ShiftCore Mission Control and contributions to external open-source repositories.
 
