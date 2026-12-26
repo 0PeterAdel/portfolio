@@ -1,7 +1,6 @@
 'use client'
 import { useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
-import { base } from '@/utils/profile'
 
 const links = [
   'About',
@@ -23,7 +22,7 @@ export default function Header() {
       className="bg-transparent"
     >
       <div className="flex items-center justify-between py-5 flex-wrap">
-        <a className="text-[#16f2b3] text-3xl font-bold" href={base + '/'}>
+        <a className="text-[#16f2b3] text-3xl font-bold" href={'/'}>
           PETER ADEL
         </a>
         <button
@@ -48,7 +47,6 @@ export default function Header() {
                 onClick={() => set(false)}
                 className="block py-2 lg:px-2 xl:px-4 text-sm text-white transition-colors duration-300 hover:text-pink-400 uppercase"
                 href={
-                  base +
                   '/' +
                   (link === 'Certificates'
                     ? 'certificates/'

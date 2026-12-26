@@ -1,6 +1,5 @@
-import { base } from '@/utils/profile'
 export default function CertificateCard({ blog }) {
-  const image = base + blog.cover_image
+  const image = blog.cover_image
   return (
     <a
       className="certificate block border border-[#1d293a] hover:border-[#464c6a] transition-all duration-500 bg-[#1b203e] rounded-lg relative group"

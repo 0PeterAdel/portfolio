@@ -1,4 +1,3 @@
-import { base } from '@/utils/profile'
 
 import { personalData } from '@/utils/data/personal-data'
 import Image from 'next/image'
@@ -17,7 +16,7 @@ function HeroSection() {
   return (
     <section className="relative flex flex-col items-center justify-between py-4 lg:py-12">
       <Image
-        src={base + '/hero.svg'}
+        src={'/hero.svg'}
         alt=""
         width={1572}
         height={795}

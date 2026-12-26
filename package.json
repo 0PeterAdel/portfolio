@@ -5,7 +5,6 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "build:pages": "node scripts/pages.mjs",
     "start": "next start",
     "test": "node --test tests/*.test.mjs"
   },

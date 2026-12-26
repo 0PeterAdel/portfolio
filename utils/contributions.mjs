@@ -38,9 +38,7 @@ export async function contributions(fallback) {
       {
         headers: { Accept: 'application/vnd.github+json' },
         signal: AbortSignal.timeout(4500),
-        ...(process.env.NEXT_PUBLIC_BASE
-          ? { cache: 'force-cache' }
-          : { next: { revalidate: 3600 } }),
+        next: { revalidate: 3600 },
       },
     )
     if (res.ok) {

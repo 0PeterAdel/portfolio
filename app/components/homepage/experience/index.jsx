@@ -1,4 +1,3 @@
-import { base } from '@/utils/profile'
 
 import { experiences } from '@/utils/data/experience'
 import Image from 'next/image'
@@ -13,7 +12,7 @@ function Experience() {
       className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
     >
       <Image
-        src={base + '/section.svg'}
+        src={'/section.svg'}
         alt=""
         width={1572}
         height={795}
@@ -47,7 +46,7 @@ function Experience() {
                 >
                   <div className="p-3 relative">
                     <Image
-                      src={base + '/blur-23.svg'}
+                      src={'/blur-23.svg'}
                       alt=""
                       width={1080}
                       height={200}

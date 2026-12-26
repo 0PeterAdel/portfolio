@@ -2,7 +2,7 @@ import './card.css'
 import './site.css'
 import Footer from './components/footer'
 import ScrollToTop from './components/helper/scroll-to-top'
-import { base, home, mirror } from '@/utils/profile'
+import { home } from '@/utils/profile'
 import Header from './components/Header'
 
 const title = 'Peter Adel — AI Engineer & Python Developer'
@@ -12,18 +12,18 @@ export const metadata = {
   title,
   description,
   metadataBase: new URL(home),
-  icons: { icon: base + '/favicon.ico' },
+  icons: { icon: '/favicon.ico' },
   openGraph: {
     title,
     description,
     type: 'website',
-    images: [(base ? mirror : home + '/') + 'work/social.jpg'],
+    images: [home + '/work/social.jpg'],
   },
   twitter: {
     card: 'summary_large_image',
     title,
     description,
-    images: [(base ? mirror : home + '/') + 'work/social.jpg'],
+    images: [home + '/work/social.jpg'],
   },
 }
 export default function Layout({ children }) {

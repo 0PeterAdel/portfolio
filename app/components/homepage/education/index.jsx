@@ -1,4 +1,3 @@
-import { base } from '@/utils/profile'
 import Image from 'next/image'
 
 import { educations } from '@/utils/data/educations'
@@ -13,7 +12,7 @@ function Education() {
       className="relative z-50 border-t my-12 lg:my-24 border-[#25213b]"
     >
       <Image
-        src={base + '/section.svg'}
+        src={'/section.svg'}
         alt=""
         width={1572}
         height={795}
@@ -52,7 +51,7 @@ function Education() {
                 >
                   <div className="p-3 relative text-white">
                     <Image
-                      src={base + '/blur-23.svg'}
+                      src={'/blur-23.svg'}
                       alt=""
                       width={1080}
                       height={200}

@@ -1,32 +1,15 @@
 'use client'
 import { useState } from 'react'
 import { FiArrowUpRight, FiCopy, FiCheck } from 'react-icons/fi'
-import { email, base } from '@/utils/profile'
+import { email } from '@/utils/profile'
 
 export default function Contact() {
   const [status, setStatus] = useState('')
-  function mail(form) {
-    return (
-      'mailto:' +
-      email +
-      '?subject=' +
-      encodeURIComponent('Project inquiry from ' + form.name) +
-      '&body=' +
-      encodeURIComponent(form.message + '\n\n' + form.name + '\n' + form.email)
-    )
-  }
   async function submit(event) {
     event.preventDefault()
     const payload = Object.fromEntries(new FormData(event.currentTarget))
     if (!payload.name.trim() || !payload.message.trim()) {
       setStatus('Please add your name and a project description.')
-      return
-    }
-    if (base) {
-      location.href = mail(payload)
-      setStatus(
-        'Send the draft in your email app, or use the email address below.',
-      )
       return
     }
     const form = event.currentTarget
@@ -104,7 +87,7 @@ export default function Contact() {
             className="mx-auto flex items-center gap-2 rounded-full bg-gradient-to-r from-pink-500 to-violet-600 px-6 md:px-12 py-3 text-sm font-semibold uppercase tracking-wider disabled:opacity-60"
             disabled={status === 'Sending…'}
           >
-            {base ? 'Open email draft' : 'Send message'} <FiArrowUpRight />
+            Send message <FiArrowUpRight />
           </button>
           <div className="text-sm text-[#16f2b3] empty:hidden" role="status">
             {status}
