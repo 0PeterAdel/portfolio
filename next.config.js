@@ -1,26 +1,12 @@
-const path = require('path')
- 
+const pages = process.env.PAGES_BUILD === '1'
 module.exports = {
-  sassOptions: {
-    includePaths: [path.join(__dirname, 'styles')],
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
-        pathname: '**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'media.dev.to',
-        pathname: '**',
-      },
-      {
-        protocol: 'https',
-        hostname: 'media2.dev.to',
-        pathname: '**',
-      },
-    ],
-  },
+  poweredByHeader: false,
+  ...(pages && {
+    output: 'export',
+    basePath: '/portfolio',
+    trailingSlash: true,
+  }),
+  images: { unoptimized: true },
+  env: { NEXT_PUBLIC_BASE: pages ? '/portfolio' : '' },
+  experimental: { cpus: 2 },
 }

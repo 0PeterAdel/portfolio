@@ -1,0 +1,58 @@
+export const certificateData = [
+  {
+    id: 1,
+    name: 'Google Data Analyst Specialist',
+    from: 'Digital Egypt Pioneers (DEPI)',
+    date: 'May 2025',
+    cover_image: '/certificate/DEPI.jpg',
+  },
+  {
+    id: 2,
+    name: 'Career Essentials in GitHub',
+    from: 'LinkedIn Learning & GitHub',
+    date: 'Aug 2025',
+    cover_image: '/certificate/CertificateOfCompletion_Career-Essentials-1.png',
+    link: 'https://www.linkedin.com/learning/certificates/caa94efa1fce24b26f7d0d894457179df15676a752ae158a529cb5a6fa41b420?trk=share_certificate',
+  },
+  {
+    id: 3,
+    name: 'Associate Data Analyst',
+    from: 'DataCamp',
+    date: 'June 2025',
+    cover_image: '/certificate/datacamp-analyst.png',
+    link: 'https://www.datacamp.com/certificate/DAA0011942323369',
+  },
+  {
+    id: 4,
+    name: 'Using Python for Automation',
+    from: 'LinkedIn Learning',
+    date: 'Aug 2025',
+    cover_image:
+      '/certificate/CertificateOfCompletion_Using-Python-for-Automation.png',
+    link: 'https://www.linkedin.com/learning/certificates/4d1fb88b0716e42860aed20263615253cc4bbc02f6c5d688d4fcb0440199a486?trk=share_certificate',
+  },
+  {
+    id: 6,
+    name: 'Python (Problem-Solving)',
+    from: 'HackerRank',
+    date: 'Dec 2024',
+    cover_image: '/certificate/python-Problem.png',
+    link: 'https://www.hackerrank.com/certificates/iframe/4fb1fa127f92',
+  },
+  {
+    id: 8,
+    name: 'SQL (Problem-Solving)',
+    from: 'HackerRank',
+    date: 'Dec 2024',
+    cover_image: '/certificate/SQL-Problem.png',
+    link: 'https://www.hackerrank.com/certificates/06e66f6fab2e',
+  },
+  {
+    id: 16,
+    name: 'Practical GitHub Actions',
+    from: 'LinkedIn Learning',
+    date: 'Aug 2025',
+    cover_image: '/certificate/GitHubActions.png',
+    link: 'https://www.linkedin.com/learning/certificates/13523081e95924a425207747fec9ed06a7c574f2b29261f1290b713544364bb6?trk=share_certificate',
+  },
+]
